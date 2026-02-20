@@ -106,21 +106,24 @@ class AVL(BST):
         """
         Adds a new value to the tree and maintains AVL balance.
         """
-        new_node = AVLNode(value)
         if self._root is None:
-            self._root = new_node
+            self._root = AVLNode(value)
             return
 
-        # BST insertion with parent pointers
+        # BST insertion with duplicate check and parent pointers
         curr = self._root
         parent = None
         while curr:
             parent = curr
             if value < curr.value:
                 curr = curr.left
-            else:
+            elif value > curr.value:
                 curr = curr.right
+            else:
+                # Duplicate value found - ignore
+                return
 
+        new_node = AVLNode(value)
         new_node.parent = parent
         if value < parent.value:
             parent.left = new_node
@@ -204,6 +207,7 @@ class AVL(BST):
 
         successor_value = successor.value
         s_parent = successor.parent
+
         rebalance_node = s_parent if s_parent != remove_node else remove_node
 
         # Remove the successor node
@@ -221,9 +225,12 @@ class AVL(BST):
             return 0
         return _get_height(node.left) - _get_height(node.right)
 
+    def _get_height(self, node: AVLNode) -> int:
+        return node.height if node else -1
+
     def _update_height(self, node: AVLNode) -> None:
         """Updates height based on children's heights."""
-        node.height = 1 + max(_get_height(node.left), _get_height(node.right))
+        node.height = 1 + max(self._get_height(node.left), self._get_height(node.right))
 
     def _rotate_left(self, node: AVLNode) -> AVLNode:
         """Performs a left rotation around the node."""

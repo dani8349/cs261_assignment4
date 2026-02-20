@@ -2,7 +2,7 @@
 # Course: CS261 - Data Structures
 # Assignment: 4
 # Due Date: 2/23/2026
-# Description:
+# Description: Implementation of an AVL Tree that inherits from a Binary Search Tree. This class maintains self-balancing properties by performing rotations (Left, Right, LR, RL) after every addition and removal, utilizing node height and balance factors
 
 
 import random

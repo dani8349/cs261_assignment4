@@ -2,7 +2,7 @@
 # Course: CS261 - Data Structures
 # Assignment: 4
 # Due Date: 2/23/2026
-# Description:
+# Description: Implementation of a BST with methods for adding, removing, and traversing nodes, including helper methods for various removal scenarios and basic tree statistics
 
 
 import random
